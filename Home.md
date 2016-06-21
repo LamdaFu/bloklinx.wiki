@@ -5,7 +5,7 @@ Bloklinx provides data versioning much like that provided by git to big data and
 * Automated conflict resolution where possible, fast alerting of conflicts requiring intervention
 * Versioning of structure as well as content
 * No requirement to specify "keys" for records (i.e. implicitly supports "key" update while maintaining provenance)
-* Easy refresh of downstream aggregates, splits, and replicas
+* Easy refresh of downstream aggregates, splits, and replicas via built-in change data model
 * Extremely efficient query and aggregation without any requirement for grouping by "key"
 
 Bloklinx provides this by applying concepts from blockchain and git, and requires only a configuration service such as etcd or zookeeper to operate.  Bloklinx has a strong bias toward Google's flatbuffers for storage, although other formats may be supported in the future. 

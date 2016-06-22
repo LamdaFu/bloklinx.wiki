@@ -8,7 +8,7 @@ The local check out is optional depending on whether the user needs a local snap
 The key is the provenance + delta from the Bloklinx schema, and the value is any flatbuffer with an attached Bloklinx struct.  
 * During optional check out of a version large volumes of deltas may be stored in LevelDB
 * During commit, the new deltas are stored in LevelDB
-* During push, the new deltas are pushed to the cluster and a new version created
+* During push, the new deltas are pushed to the swarm and a new version created
 * Cleanup can be accomplished by purging existing versions from the local repo 
 
 ## Version Store

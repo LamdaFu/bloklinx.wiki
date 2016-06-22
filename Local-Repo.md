@@ -5,7 +5,7 @@ The local repo has a strong bias towards LevelDB, but could also use other key /
 The local check out is optional depending on whether the user needs a local snapshot of the data set.  If the user doesn't need a local cache they can just commit and push directly without having to check out first.
 
 ## Delta Store
-The key is the provenance + delta form the Bloklinx schema, and the value is any flatbuffer with an attached Bloklinx struct.  
+The key is the provenance + delta from the Bloklinx schema, and the value is any flatbuffer with an attached Bloklinx struct.  
 * During optional check out of a version large volumes of deltas may be stored in LevelDB
 * During commit, the new deltas are stored in LevelDB
 * During push, the new deltas are pushed to the cluster and a new version created

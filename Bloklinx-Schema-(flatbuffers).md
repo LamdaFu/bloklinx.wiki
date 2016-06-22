@@ -21,14 +21,14 @@ Equivalent to "INSERT" operation in relational database land.  Assertion of new 
 * provenance = etag
 
 ### Redact
-Equivalent to a logical "DELETE" operation in relational database land.  Redaction of data.  Note that the exact record content of the previous delta *must* be present in the object in order for Bloklinx to accept a redaction.  Population of what the user considers the "id" fields without populating all the other fields results in a failed redaction.
+Equivalent to a logical "DELETE" operation in relational database land.  Redaction of data.  Note that the exact record content of the previous delta *must* be present in the object in order for Bloklinx to accept a redaction.  Population of what the user considers the "key" fields without populating all the other fields results in a failed redaction.
 * etag = (previous etag of redacted data)
 * delta = (previous delta)++
 * sid = (session identifier, could be Kerb token or openid or other)
 * provenance = (previous provinance)
 
 ### PutRedact
-When followed immediately by PutAssert, is equivalent to a logical "UPDATE" operation in relational database land.  PutRedact of data must be followed by PutAssert of new data with the same provenance.  Note that the exact record content of the previous delta *must* be present in the PutRedact object in order for Bloklinx to accept a redaction.  Population of what the user considers the "id" fields without populating all the other fields results in a failed redaction, and also fails the following PutAssert operation as well if any.
+When followed immediately by PutAssert, is equivalent to a logical "UPDATE" operation in relational database land.  PutRedact of data must be followed by PutAssert of new data with the same provenance.  Note that the exact record content of the previous delta *must* be present in the PutRedact object in order for Bloklinx to accept a redaction.  Population of what the user considers the "key" fields without populating all the other fields results in a failed redaction, and also fails the following PutAssert operation as well if any.
 * etag = (previous etag of redacted data)
 * delta = (previous delta)++
 * sid = (session identifier, could be Kerb token or openid or other)
@@ -37,7 +37,7 @@ When followed immediately by PutAssert, is equivalent to a logical "UPDATE" oper
 ### PutAssert
 When preceded immediately by PutRedact, is equivalent to a logical "UPDATE" operation in relational database land.  PutRedact of data must be followed by PutAssert of new data with the same provenance.  The delta and provenance of the paired PutRedact and PutAssert records must be identical.
 * etag = (hash of non-Bloklinx data items and sid)
-* delta = (delta of preceding PutRedact)
+* delta = (delta of preceding PutRedact)++
 * sid = (session identifier, could be Kerb token or openid or other)
 * provenance = (previous provinance)
 

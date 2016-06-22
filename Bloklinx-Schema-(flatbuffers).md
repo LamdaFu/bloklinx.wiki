@@ -1,0 +1,41 @@
+The Bloklinx schema adds a "Bloklinx" struct definition and BLOP enum to any flatbuffer schema with the following fields:
+> enum BLOP : byte { NOOP = 0, Assert = 1, Redact = -1, PutRedact = -2, PutAssert = 2 }
+>
+> struct Bloklinx {
+>  etag:[byte];       // hash of non-Bloklinx data items and sid
+>  delta:long;        // distance from the provenance, 0 for original provinance
+>  sid:[byte];        // session identifier, could be Kerb token or openid or other
+>  op:BLOP = NOOP;    // Bloklinx operation code, see below for explanation
+>  provenance:[byte]; // etag of original record, carried through to all subsequent versions 
+> }
+
+It doesn't matter what the Bloklinx field is named when you place it in your object, but you should only place one Bloklinx struct instance at the root type level.  Notice there is no timestamp.  This is intentional as the use of timestamps in distributed versioning cause tremendous issues.  Feel free to put a timestamp in your objects and Bloklinx will treat them just like any other field.
+## Operation codes
+### NOOP
+Allows smoke test of system without any Bloklinx logic.  Any NOOP is ignored (and filtered) by Bloklinx but may be useful for debugging if the other components of the system are working.
+### Assert
+Equivalent to "INSERT" operation in relational database land.  Assertion of new data into the system.  
+* etag = (hash of non-Bloklinx data items and sid)
+* delta = 0
+* sid = (session identifier, could be Kerb token or openid or other)
+* provenance = etag
+### Redact
+Equivalent to a logical "DELETE" operation in relational database land.  Redaction of data.  Note that the exact record content of the previous delta *must* be present in the object in order for Bloklinx to accept a redaction.  Population of what the user considers the "id" fields without populating all the other fields results in a failed redaction.
+* etag = (previous etag of redacted data)
+* delta = (previous delta)++
+* sid = (session identifier, could be Kerb token or openid or other)
+* provenance = (previous provinance)
+### PutRedact
+When followed immediately by PutAssert, is equivalent to a logical "UPDATE" operation in relational database land.  PutRedact of data must be followed by PutAssert of new data with the same provenance.  Note that the exact record content of the previous delta *must* be present in the PutRedact object in order for Bloklinx to accept a redaction.  Population of what the user considers the "id" fields without populating all the other fields results in a failed redaction, and also fails the following PutAssert operation as well if any.
+* etag = (previous etag of redacted data)
+* delta = (previous delta)++
+* sid = (session identifier, could be Kerb token or openid or other)
+* provenance = (previous provinance)
+### PutAssert
+When preceded immediately by PutRedact, is equivalent to a logical "UPDATE" operation in relational database land.  PutRedact of data must be followed by PutAssert of new data with the same provenance.  The delta and provenance of the paired PutRedact and PutAssert records must be identical.
+* etag = (hash of non-Bloklinx data items and sid)
+* delta = (delta of preceding PutRedact)
+* sid = (session identifier, could be Kerb token or openid or other)
+* provenance = (previous provinance)
+
+

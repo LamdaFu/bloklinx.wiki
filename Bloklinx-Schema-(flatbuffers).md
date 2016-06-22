@@ -1,13 +1,13 @@
 The Bloklinx schema adds a "Bloklinx" struct definition and BLOP enum to any flatbuffer schema with the following fields:
-` enum BLOP : byte { NOOP = 0, Assert = 1, Redact = -1, PutRedact = -2, PutAssert = 2 }
-`
-` struct Bloklinx {
-`  etag:[byte];       // hash of non-Bloklinx data items and sid
-`  delta:long;        // distance from the provenance, 0 for original provinance
-`  sid:[byte];        // session identifier, could be Kerb token or openid or other
-`  op:BLOP = NOOP;    // Bloklinx operation code, see below for explanation
-`  provenance:[byte]; // etag of original record, carried through to all subsequent versions 
-` }
+` enum BLOP : byte { NOOP = 0, Assert = 1, Redact = -1, PutRedact = -2, PutAssert = 2 }`
+``
+` struct Bloklinx {`
+`  etag:[byte];       // hash of non-Bloklinx data items and sid`
+`  delta:long;        // distance from the provenance, 0 for original provinance`
+`  sid:[byte];        // session identifier, could be Kerb token or openid or other`
+`  op:BLOP = NOOP;    // Bloklinx operation code, see below for explanation`
+`  provenance:[byte]; // etag of original record, carried through to all subsequent versions `
+` }`
 
 It doesn't matter what the Bloklinx field is named when you place it in your object, but you should only place one Bloklinx struct instance at the root type level.  Notice there is no timestamp.  This is intentional as the use of timestamps in distributed versioning cause tremendous issues.  Feel free to put a timestamp in your objects and Bloklinx will treat them just like any other field.
 ## Operation codes

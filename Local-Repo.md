@@ -11,3 +11,5 @@ The key is the provenance + delta form the Bloklinx schema, and the value is any
 * Cleanup can be accomplished by purging existing versions from the local repo 
 ## Version Store
 The version store also uses LevelDB and stores the version name as a key and the provinance + delta as a value.  This is used for both check out of existing versions as well as purge of unused local versions.  The version name is identical in form and function to the Apache Maven .m2 directory structure: artifact : group : version nbr (x.y.z).  Use of the terms LATEST and SNAPSHOT are also identical in form and function to the Maven equivalent.
+## Version Store
+The version store also uses LevelDB and stores the version name as a key and the provinance + delta as a value.  This is used for both check out of existing versions as well as purge of unused local versions.  The version name is identical in form and function to the Apache Maven .m2 directory structure: artifact : group : version nbr (x.y.z).  Use of the terms LATEST and SNAPSHOT are also identical in form and function to the Maven equivalent.

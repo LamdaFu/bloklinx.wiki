@@ -4,7 +4,7 @@ Bloklinx provides data versioning much like that provided by git to big data and
 * Branch and merge of snapshots
 * Automated conflict resolution where possible, fast alerting of conflicts requiring intervention
 * Versioning of structure as well as content
-* No requirement to specify "keys" for records (i.e. implicitly supports "key" update while maintaining provenance)
+* No requirement to specify "keys" for records (i.e. implicitly supports changing the "key" for the record while maintaining provenance)
 * Easy refresh of downstream aggregates, splits, transforms, and replicas via built-in change data model
 * Extremely efficient query and aggregation without any requirement for grouping by "key"
 * A NOOP code which allows smoke test of the system without effecting real data

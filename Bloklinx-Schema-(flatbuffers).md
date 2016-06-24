@@ -6,11 +6,10 @@ The Bloklinx schema adds a "Bloklinx" struct definition and BLOP enum to any fla
       delta:long;        
       sid:[byte];        
       op:BLOP = NOOP;    
-      provenance:[byte];
-      watermark:long = 9223372036854775807;  
+      provenance:[byte]; 
     }
 
-It doesn't matter what the Bloklinx field is named when you place it in your object, but you should only place one Bloklinx struct instance at the root type level.  The watermark is a timestamp system maintained at push time.  This is intentional as the use of user timestamps in distributed versioning cause tremendous issues.  Feel free to put your own timestamp in your objects and Bloklinx will treat them just like any other field.
+It doesn't matter what the Bloklinx field is named when you place it in your object, but you should only place one Bloklinx struct instance at the root type level.  Notice there is no timestamp in the meta data.  This is intentional as the use of user timestamps in distributed versioning cause tremendous issues.  Feel free to put your own timestamp in your objects and Bloklinx will treat them just like any other field.
 ## Operation codes
 ### NOOP
 Allows smoke test of system without any Bloklinx logic.  Any NOOP is ignored (and filtered) by Bloklinx but may be useful for debugging if the other components of the system are working.
@@ -41,7 +40,4 @@ When preceded immediately by PutRedact, is equivalent to a logical "UPDATE" oper
 * delta = (delta of preceding PutRedact)++
 * sid = (session identifier, could be Kerb token or openid or other)
 * provenance = (previous provinance)
-
-## Push Watermark
-When changes are pushed for the sid, the watermark is updated to an identical value for all the new deltas within the sid using the result of one single call to [NTP](https://tools.ietf.org/html/rfc1305).  This ensures that users or malicious code cannot back date changes.
 

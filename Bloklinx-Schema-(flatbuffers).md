@@ -43,5 +43,5 @@ When preceded immediately by PutRedact, is equivalent to a logical "UPDATE" oper
 * provenance = (previous provinance)
 
 ## Push Timestamp
-When changes are pushed for the sid, the timestamp is updated for all the new deltas using the result of one single call to [NTP](https://tools.ietf.org/html/rfc1305 {:target="_blank"}).  This ensures that users or malicious code cannot back date changes.
+When changes are pushed for the sid, the timestamp is updated for all the new deltas using the result of one single call to [NTP](https://tools.ietf.org/html/rfc1305).  This ensures that users or malicious code cannot back date changes.
 

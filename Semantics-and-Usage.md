@@ -32,3 +32,6 @@ Excluding the logic to query the shared repo and local repo because these can be
     GROUP BY color
 
 Please note that this will return a 0 count for a color that does not currently exist but has existed in the past.  If that isn't the desired behavior, simply filter out anything with a 0 count using a HAVING clause or equivalent.
+
+## Support for Joins
+The logic stays consistent and produces correct results even in cases where joins are present.  For example, if we were to join monster to another data set we need only add the WHERE version filter for the new data set and we are off to the races.

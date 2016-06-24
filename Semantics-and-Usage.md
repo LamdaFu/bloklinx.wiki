@@ -12,10 +12,11 @@ The process for query is as follows:
 ## Query Usage
 Excluding the logic to query the shared repo and local repo because these can be implemented in any technology, here are some examples of queries using the flatbuffers [monster schema](https://google.github.io/flatbuffers/flatbuffers_guide_writing_schema.html).
 
-### Count of all monsters
+### Count of all Blue monsters
     SELECT COUNT(if(op > 0) return (1) elsif(op < 0) return (1) * -1 else return NaN)
     FROM   monsters
     WHERE  sid in (branch sids) && op != 0
+    AND    color = Blue
 
 ### Average HP of all monsters
     SELECT SUM(if(op > 0) return (hp) elsif(op < 0) return (hp) * -1 else return NaN) 
@@ -30,4 +31,4 @@ Excluding the logic to query the shared repo and local repo because these can be
     WHERE  sid in (branch sids) && op != 0
     GROUP BY color
 
-Please note that this will return a 0 count for a color that does not currently exist but has existed in the past.
+Please note that this will return a 0 count for a color that does not currently exist but has existed in the past.  If that isn't the desired behavior, simply filter out anything with a 0 count using a HAVING clause or equivalent.

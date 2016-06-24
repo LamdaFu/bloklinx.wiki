@@ -24,7 +24,8 @@ Excluding the logic to query the shared repo and local repo because these can be
     WHERE  sid in (branch sids) && op != 0
     
 ### Count of monsters by color
-    SELECT color, COUNT(if(op > 0) return (1) elsif(op < 0) return (1) * -1 else return NaN)
+    SELECT color, 
+           COUNT(if(op > 0) return (1) elsif(op < 0) return (1) * -1 else return NaN)
     FROM   monsters
     WHERE  sid in (branch sids) && op != 0
     GROUP BY color

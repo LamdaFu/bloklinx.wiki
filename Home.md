@@ -9,4 +9,4 @@ Bloklinx provides data versioning much like that provided by git to big data and
 * Extremely efficient query and aggregation without any requirement for grouping by "key"
 * A NOOP code which allows smoke test of the system without effecting real data
 
-Bloklinx provides this by applying concepts from blockchain and git, and requires only a configuration service such as etcd or zookeeper to operate.  Bloklinx has a strong bias toward Google's flatbuffers for storage, although other formats may be supported in the future. 
+Bloklinx provides this by applying concepts from blockchain and git, and requires only a shared file system to store metadata.  Bloklinx has a strong bias toward Google's flatbuffers for storage, although other formats may be supported in the future. 
